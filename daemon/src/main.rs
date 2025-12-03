@@ -1,18 +1,24 @@
 mod clipboard;
+mod context;
 mod daemon;
 mod ipc;
 mod p2p;
 
 use anyhow::Result;
+use common::Config;
 use daemon::run;
-use std::env;
+use std::{env, sync::Arc};
+
+use crate::context::AppContext;
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    // Lấy đường dẫn config từ CLI hoặc dùng mặc định
+    // let context: AppContext = AppContext::new();
+
     let config_path = env::args().nth(1).unwrap_or("config.json".to_string());
-    println!("Starting daemon with config: {}", config_path);
+    let config_str = std::fs::read_to_string(&config_path)?;
+    let config: Config = serde_json::from_str(&config_str)?;
 
     // Khởi chạy daemon
-    run(&config_path).await
+    run(Arc::new(config)).await
 }

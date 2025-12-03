@@ -1,20 +1,28 @@
+use std::net::IpAddr;
+
+use getset_macro::GetSet;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-#[derive(Serialize, Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone, GetSet)]
 pub struct ClipboardMessage {
-    pub id: Uuid,
-    pub content: String,
-    pub ttl: u8,
+    id: Uuid,
+    content: String,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone, GetSet)]
+pub struct Peer {
+    id: Uuid,
+    name: String,
+    address: IpAddr,
+    port: u16,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, GetSet)]
 pub struct Config {
-    pub listen: String,     // address:port
-    pub peers: Vec<String>, // list peer addresses
-    pub fanout: usize,      // số lượng peer gửi clipboard
-    pub control_port: u16,  // IPC port để GUI/CLI connect
-    pub ttl: u8,            // TTL message
-    pub cert_path: String,
-    pub key_path: String,
+    listen: String,
+    peers: Vec<String>,
+    control_port: u16,
+    cert_path: String,
+    key_path: String,
 }
