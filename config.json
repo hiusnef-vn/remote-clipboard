@@ -1,0 +1,9 @@
+{
+    "listen": "127.0.0.1:5000",
+    "peers": [],
+    "fanout": 3,
+    "control_port": 6000,
+    "ttl": 5,
+    "cert_path": "cert.pem",
+    "key_path": "key.pem"
+}
